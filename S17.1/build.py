@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
-"""Builds the S16.1.4cell stimulus pages.
-S16.1.4cell uses the S16.1 page ("New Arrivals" header, no rating on the recommended product) with the S15.2 goal
+"""Builds the S17.1 stimulus pages.
+S17.1 uses the S16.1 page ("New Arrivals" header, no rating on the recommended product) with the S15.2 goal
 paradigm (sleeping through the noise at night; "About this item" as in S15.2, with "comfortable to wear in bed"),
 with the recommended product's name varied: "LindenHome Blackout Curtains" (vs. "LindenHome Black Curtains").
-Four pages: s1614_<31|49>_<blackout|black>.html. The S16.1 description follows.
+Four pages: s171_<31|49>_<blackout|black>.html. The S16.1 description follows.
 S16.1 is the S15.2.5 page with two changes to the recommended product: it is named "LindenHome Sound Dampening
 Curtains" (was "LindenHome Blackout Curtains"), and it shows no star rating and no rating count of its own (name
 and price only), so there is nothing to compare against the focal earbuds' rating. The header above it reads "New Arrivals"
@@ -307,11 +307,11 @@ def index(rows):
         for f, r, c in rows)
     return f'''<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex, nofollow">
-<title>S16.1.4cell stimuli</title>
+<title>S17.1 stimuli</title>
 <style>body{{font-family:Arial,Helvetica,sans-serif;font-size:14px;margin:24px;color:#111}}
 table{{border-collapse:collapse}}td,th{{border:1px solid #ccc;padding:6px 10px;text-align:left}}th{{background:#f3f4f6}}</style>
 </head><body>
-<h1 style="font-size:18px">S16.1.4cell stimuli: focal rating (3.1 vs. 4.9 stars) x curtain name (Blackout vs. Black)</h1>
+<h1 style="font-size:18px">S17.1 stimuli: focal rating (3.1 vs. 4.9 stars) x curtain name (Blackout vs. Black)</h1>
 <p>Prices: both products $29.99.</p>
 <p>For the researcher only. The goal is set by the shopping task in the survey, so each page serves both goal conditions.</p>
 <table><tr><th>Page</th><th>Focal product rating</th><th>Recommended product</th></tr>{trs}</table>
@@ -324,7 +324,7 @@ def main():
     rows = []
     for r in RATINGS:
         for c in RECS:
-            name = f"s1614_{r}_{c}.html"
+            name = f"s171_{r}_{c}.html"
             (OUT / name).write_text(page(r, c), encoding="utf-8")
             rows.append((name, r, c))
     (OUT / "index.html").write_text(index(rows), encoding="utf-8")
