@@ -2,7 +2,7 @@
 """Builds the S10.4.7.2 stimulus pages.
 
 S10.4.7.2 is S10.4.7 with one change: the recommended backpack shows no star rating and no rating count of its own
-(name and price only). The header above the backpack reads "Products related to this item" (S10.4.7: "New arrivals"). Everything else on the page is as in S10.4.7, described below (where the text mentions the
+(name and price only). Everything else on the page is as in S10.4.7, described below (where the text mentions the
 backpack's own 4.0-star rating, that applies to S10.4.7).
 
 S10.4.7 is S10.4.6 with three changes to the page:
@@ -65,7 +65,7 @@ PRICE = ("49", "99")           # focal product: dollars, cents
 REC_PRICE = ("49", "99")       # recommended product: dollars, cents (matched to the focal product)
 N_RATINGS = "473"              # focal rating count; same in both rating conditions
 REC_RATING = 4.0               # recommended product's own rating; same on every page
-REC_HEADER = "Products related to this item"   # header above the recommended product, followed by a small grey "Sponsored" tag
+REC_HEADER = "New arrivals"   # header above the recommended product, followed by a small grey "Sponsored" tag
 REC_N_RATINGS = "451"          # recommended product's rating count; same on every page, close to the focal count
 
 RATINGS = {"31": 3.1, "49": 4.9}
