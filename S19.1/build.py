@@ -1,18 +1,17 @@
 #!/usr/bin/env python3
-"""Builds the S19.1 stimulus pages.
-S19.1 uses the S18.3 page layout (the S17.x earbuds pages: star-only reviews, recommendation card under the product
-description) with the S7.3 products:
-  - focal product: "TELVANE Cotton Long-Sleeve Shirt, High Visibility Yellow", $18.90, shown with its star rating
-    (4.9 or 3.1 stars, 473 ratings) and three individual reviews that show stars, the reviewer's name, and the date
-    (no written text);
-  - recommended product: "BRELLIN Cotton Long-Sleeve Shirt, Black", $18.90, under "Products related to this item -
-    Sponsored", with its own 4.0-star rating from 451 ratings.
-The recommended shirt fits the warmth goal (long sleeves, thick fabric) and differs in color from the focal shirt.
+"""Builds the S19.1 stimulus pages (space heater and hand cream version; replaces the earlier shirt pages).
+S19.1 uses the S18.3 page layout (star-only reviews, recommendation card under the product description):
+  - focal product: "ComfortHeat Space Heater", $29.99, shown with its star rating (4.9 or 3.1 stars, 473 ratings)
+    and three individual reviews that show stars, the reviewer's name, and the date (no written text);
+  - recommended product: "Velmora Hand Cream, 2.5 fl oz", $7.99, under "Products related to this item - Sponsored",
+    with its own 4.0-star rating from 451 ratings.
+The two products are from different product categories and differ in color (black heater, white tube); both are
+products people buy for winter.
 
-Design: 2 cells, focal product rating 4.9 vs. 3.1 stars, within the warmth goal only (set in the survey, not on the page).
-There are two pages, one per rating: s191_31.html and s191_49.html.
+Design: 2 cells, focal product rating 4.9 vs. 3.1 stars. Every participant is shopping for products for winter
+(set in the survey, not on the page). There are two pages, one per rating: s191_31.html and s191_49.html.
 
-Images (in img/): focal_shirt.jpg and rec_shirt.jpg (the S7.3 photos focal_long_yellow.jpg and rec_long_black.jpg).
+Images (in img/): focal_heater.jpg and rec_handcream.jpg (photos supplied by Byung, trimmed to the product).
 
 Usage:  python3 build.py <image folder> <output folder>
 Output: two self-contained pages named  s191_<rating>.html  and an index.html.
@@ -31,10 +30,10 @@ OUT = pathlib.Path(sys.argv[2]) if len(sys.argv) > 2 else pathlib.Path("out")
 # ----------------------------------------------------------------------------
 # Content. Edit here.
 # ----------------------------------------------------------------------------
-FOCAL_BRAND = "TELVANE"
-REC_BRAND = "BRELLIN"
-PRICE = ("18", "90")           # focal product: dollars, cents
-REC_PRICE = ("18", "90")       # recommended product: dollars, cents (matched to the focal product)
+FOCAL_BRAND = "ComfortHeat"
+REC_BRAND = "Velmora"
+PRICE = ("29", "99")           # focal product: dollars, cents
+REC_PRICE = ("7", "99")        # recommended product: dollars, cents (realistic price for a 2.5 fl oz tube; not matched)
 N_RATINGS = "473"              # focal rating count; same in both rating conditions
 REC_RATING = 4.0               # recommended product's own rating; same on every page
 REC_HEADER = "Products related to this item"
@@ -42,20 +41,20 @@ REC_N_RATINGS = "451"
 
 RATINGS = {"31": 3.1, "49": 4.9}
 
-FOCAL = {"image": "focal_shirt.jpg",
-         "name": "Cotton Long-Sleeve Shirt, High Visibility Yellow"}
+FOCAL = {"image": "focal_heater.jpg",
+         "name": "Space Heater"}
 
 RECS = {
-    "shirt": {"image": "rec_shirt.jpg", "name": "Cotton Long-Sleeve Shirt, Black"},
+    "handcream": {"image": "rec_handcream.jpg", "name": "Hand Cream, 2.5 fl oz"},
 }
 
 # Constant on every page. Attributes only: no wording from the shopping goals (no "sleep", "night", "gym", "music",
 # or "workout").
 DESCRIPTION = [
-    "Relaxed fit, true to size",
-    "Ribbed crew neck",
-    "Double-stitched hems",
-    "Holds its shape after wash",
+    "1500W ceramic heating element",
+    "Adjustable thermostat with digital display",
+    "Tip-over and overheat protection",
+    "Compact, 9 in tall",
 ]
 
 # Individual reviews of the focal earbuds: each shows its stars, the reviewer's name, and the date. No written text.
@@ -66,7 +65,7 @@ REVIEW_TEXT = {"31": ["", "", ""], "49": ["", "", ""]}   # leave empty for stars
 
 LABELS = {
     "rating": {"31": "3.1 stars", "49": "4.9 stars"},
-    "rec": {"shirt": "Long-sleeve shirt, black"},
+    "rec": {"handcream": "Hand cream"},
 }
 
 # Layout note: the card under the recommendation header has a fixed minimum height (see ".card{min-height" in CSS),
@@ -160,7 +159,7 @@ h2{margin:21px 0 21px;font-size:24px;line-height:32px;font-weight:700}
 .card{width:340px;margin:0 auto;text-align:center}
 /* (S17.x note, not used here) The curtains photo had white space above and below the product, so the gaps
    header-to-photo and photo-to-name match the spacing on the rest of the page. */
-.card .photo{width:210px;margin:0 auto 4px}
+.card .photo{width:120px;margin:0 auto 6px}
 .card{min-height:0}
 .card .name{margin-top:10px}
 .card .recrating{display:flex;align-items:center;justify-content:center;gap:5px;margin-top:5px}
@@ -182,7 +181,7 @@ h2{margin:21px 0 21px;font-size:24px;line-height:32px;font-weight:700}
   h2{font-size:20px;line-height:28px;margin:18px 0 18px}
   ul{margin-left:24px}
   .card{width:230px;margin:0 auto}
-  .card .photo{width:200px}
+  .card .photo{width:120px}
 }
 """
 
