@@ -1,17 +1,18 @@
 #!/usr/bin/env python3
-"""Builds the S19.1 stimulus pages (space heater and hand cream version; replaces the earlier shirt pages).
-S19.1 uses the S18.3 page layout (star-only reviews, recommendation card under the product description):
-  - focal product: "ComfortHeat Space Heater", $29.99, shown with its star rating (4.9 or 3.1 stars, 473 ratings)
-    and three individual reviews that show stars, the reviewer's name, and the date (no written text);
+"""Builds the S19.1 stimulus pages (humidifier and hand cream version; replaces the earlier shirt and heater pages).
+S19.1 uses the S18.3 page layout (recommendation card under the product description):
+  - focal product: "Auralis Cool Mist Humidifier", $29.99, shown with its star rating (4.9 or 3.1 stars, 473 ratings)
+    and three individual reviews that show stars, a short written text (the generic S10.6 set), the reviewer's
+    name, and the date;
   - recommended product: "Velmora Hand Cream, 2.5 fl oz", $7.99, under "Products related to this item - Sponsored",
     with its own 4.0-star rating from 451 ratings.
-The two products are from different product categories and differ in color (black heater, white tube); both are
-products people buy for winter.
+The two products are from different product categories (a small appliance and a skincare product) and look different
+(a black humidifier, a white tube); both are products for dry winter air.
 
-Design: 2 cells, focal product rating 4.9 vs. 3.1 stars. Every participant is shopping for products for winter
+Design: 2 cells, focal product rating 4.9 vs. 3.1 stars. Every participant is shopping for products for dry winter air
 (set in the survey, not on the page). There are two pages, one per rating: s191_31.html and s191_49.html.
 
-Images (in img/): focal_heater.jpg and rec_handcream.jpg (photos supplied by Byung, trimmed to the product).
+Images (in img/): focal_humidifier.jpg and rec_handcream.jpg (photos supplied by Byung, trimmed to the product).
 
 Usage:  python3 build.py <image folder> <output folder>
 Output: two self-contained pages named  s191_<rating>.html  and an index.html.
@@ -30,7 +31,7 @@ OUT = pathlib.Path(sys.argv[2]) if len(sys.argv) > 2 else pathlib.Path("out")
 # ----------------------------------------------------------------------------
 # Content. Edit here.
 # ----------------------------------------------------------------------------
-FOCAL_BRAND = "ComfortHeat"
+FOCAL_BRAND = "Auralis"
 REC_BRAND = "Velmora"
 PRICE = ("29", "99")           # focal product: dollars, cents
 REC_PRICE = ("7", "99")        # recommended product: dollars, cents (realistic price for a 2.5 fl oz tube; not matched)
@@ -41,8 +42,8 @@ REC_N_RATINGS = "451"
 
 RATINGS = {"31": 3.1, "49": 4.9}
 
-FOCAL = {"image": "focal_heater.jpg",
-         "name": "Space Heater"}
+FOCAL = {"image": "focal_humidifier.jpg",
+         "name": "Cool Mist Humidifier"}
 
 RECS = {
     "handcream": {"image": "rec_handcream.jpg", "name": "Hand Cream, 2.5 fl oz"},
@@ -51,17 +52,20 @@ RECS = {
 # Constant on every page. Attributes only: no wording from the shopping goals (no "sleep", "night", "gym", "music",
 # or "workout").
 DESCRIPTION = [
-    "1500W ceramic heating element",
-    "Adjustable thermostat with digital display",
-    "Tip-over and overheat protection",
-    "Compact, 9 in tall",
+    "Ultrasonic cool mist",
+    "Runs up to 24 hours per fill",
+    "Quiet operation",
+    "1-gallon tank",
 ]
 
 # Individual reviews of the focal earbuds: each shows its stars, the reviewer's name, and the date. No written text.
 # Same reviewers and dates in both rating conditions; only the stars differ.
 REVIEWERS = [("Robert C.", "November 9, 2026"), ("Lisa T.", "November 5, 2026"), ("Mark D.", "November 2, 2026")]
 REVIEW_STARS = {"31": [3, 3, 3], "49": [5, 5, 5]}
-REVIEW_TEXT = {"31": ["", "", ""], "49": ["", "", ""]}   # leave empty for stars-only reviews
+# Written review text: the generic S10.6 set (overall quality only; nothing about moisture, dry air, or winter),
+# parallel in structure across the two ratings. Set every entry to "" for stars-only reviews.
+REVIEW_TEXT = {"31": ["Feels cheaply made.", "Not happy with it. Not worth the price.", "Not what I expected. Would not buy again."],
+               "49": ["Feels well made.", "Happy with it. Worth the price.", "What I expected. Would buy again."]}
 
 LABELS = {
     "rating": {"31": "3.1 stars", "49": "4.9 stars"},
@@ -123,6 +127,8 @@ body{font-family:"Amazon Ember",Arial,sans-serif;font-size:14px;line-height:20px
 .about{grid-area:about}
 .about h2{margin-top:34px}
 .photo{display:block;width:100%;height:auto}
+/* The humidifier photo fills its frame, so it is shown narrower than the photo column and centered in it. */
+.top > .photo{width:185px;justify-self:center}
 h1{margin:0 0 4px;font-size:24px;line-height:32px;font-weight:400}
 .rating{display:flex;align-items:center;flex-wrap:wrap;gap:9px;margin:12px 0 16px}
 .score{font-size:23px;line-height:28px}
