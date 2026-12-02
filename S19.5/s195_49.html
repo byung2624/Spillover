@@ -63,8 +63,9 @@ h2{margin:21px 0 21px;font-size:24px;line-height:32px;font-weight:700}
 /* (S17.x note, not used here) The curtains photo had white space above and below the product, so the gaps
    header-to-photo and photo-to-name match the spacing on the rest of the page. */
 /* The purifier photo is tall, so it is shown narrower than the card. */
-.card .photo{width:96px;margin:4px auto 8px}
-.card{min-height:0}
+.card .photo{width:96px;margin:0 auto 8px}
+/* Equal white space above the purifier photo (after the header) and below its price (before the next header). */
+.card{min-height:0;padding-top:6px;margin-bottom:-4px}
 .card .name{margin-top:10px}
 .card .recrating{display:flex;align-items:center;justify-content:center;gap:5px;margin-top:5px}
 .card .reccount{font-size:12px;line-height:16px}
