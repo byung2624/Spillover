@@ -1,13 +1,13 @@
 #!/usr/bin/env python3
 """Builds the S19.7 stimulus pages. Same as the S19.1 pages (humidifier and hand cream) with these changes:
-the recommended product is a general moisturizer, "Moisturizing Cream, Face & Body Moisturizer", and its tube now reads
-"Moisturizing Cream" in large letters above "FACE & BODY MOISTURIZER" (label repainted on Byung's photo), it shows 21 ratings, and
+the recommended product is a general moisturizer, "Moisturizing Cream, Face & Body", and its tube now reads
+"Moisturizing Cream" in large letters above "Face & Body" (label repainted on Byung's photo), it shows 21 ratings, and
 "About this item" has one added first line, "Relieves dry indoor air in winter".
 S19.7 uses the S18.3 page layout (recommendation card under the product description):
   - focal product: "Auralis Cool Mist Humidifier", $29.99, shown with its star rating (4.9 or 3.1 stars, 473 ratings)
     and three individual reviews that show stars, a short written text (the generic S10.6 set), the reviewer's
     name, and the date;
-  - recommended product: "Velmora Moisturizing Cream, Face & Body Moisturizer", $13.50, under "Products related to this item - Sponsored",
+  - recommended product: "Velmora Moisturizing Cream, Face & Body", $13.50, under "Products related to this item - Sponsored",
     with its own 4.0-star rating from 21 ratings.
 The two products are from different product categories (a small appliance and a skincare product) and look different
 (a black humidifier, a white tube); both are products for dry winter air.
@@ -49,7 +49,7 @@ FOCAL = {"image": "focal_humidifier.jpg",
          "name": "Cool Mist Humidifier"}
 
 RECS = {
-    "handcream": {"image": "rec_handcream.jpg", "name": "Moisturizing Cream, Face & Body Moisturizer"},
+    "handcream": {"image": "rec_handcream.jpg", "name": "Moisturizing Cream, Face & Body"},
 }
 
 # Constant on every page. Attributes only: no wording from the shopping goals (no "sleep", "night", "gym", "music",
