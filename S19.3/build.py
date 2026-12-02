@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Builds the S19.3 stimulus pages (humidifier and hand cream version; replaces the earlier shirt and heater pages).
 S19.1 uses the S18.3 page layout (recommendation card under the product description):
-  - focal product: "Auralis Cool Mist Humidifier", $29.99, shown with its star rating (4.9 or 3.1 stars, 473 ratings)
+  - focal product: "Auralis Humidifier", $29.99, shown with its star rating (4.9 or 3.1 stars, 473 ratings)
     and three individual reviews that show stars, a short written text (the generic S10.6 set), the reviewer's
     name, and the date;
   - recommended product: "Velmora Hand Cream, 2.5 fl oz", $7.99, under "Products related to this item - Sponsored",
@@ -45,7 +45,7 @@ REC_N_RATINGS = "451"
 RATINGS = {"31": 3.1, "49": 4.9}
 
 FOCAL = {"image": "focal_humidifier.jpg",
-         "name": "Cool Mist Humidifier"}
+         "name": "Humidifier"}
 
 RECS = {
     "handcream": {"image": "rec_handcream.jpg", "name": "Hand Cream, 2.5 fl oz"},
@@ -54,7 +54,7 @@ RECS = {
 # Constant on every page. Attributes only: no wording from the shopping goals (no "sleep", "night", "gym", "music",
 # or "workout").
 DESCRIPTION = [
-    "Ultrasonic cool mist",
+    "Ultrasonic mist",
     "Runs up to 24 hours per fill",
     "Quiet operation",
     "1-gallon tank",
