@@ -1,11 +1,13 @@
 #!/usr/bin/env python3
-"""Builds the S19.7 stimulus pages. Same as the S19.1 pages (humidifier and hand cream) with one change:
-"About this item" has one added first line, "Adds moisture to dry indoor air in winter".
+"""Builds the S19.7 stimulus pages. Same as the S19.1 pages (humidifier and hand cream) with these changes:
+the recommended product is a general moisturizer, "Moisturizing Cream, Face & Body Moisturizer", and its tube now reads
+"Moisturizing Cream" in large letters above "FACE & BODY MOISTURIZER" (label repainted on Byung's photo), it shows 21 ratings, and
+"About this item" has one added first line, "Relieves dry indoor air in winter".
 S19.7 uses the S18.3 page layout (recommendation card under the product description):
   - focal product: "Auralis Cool Mist Humidifier", $29.99, shown with its star rating (4.9 or 3.1 stars, 473 ratings)
     and three individual reviews that show stars, a short written text (the generic S10.6 set), the reviewer's
     name, and the date;
-  - recommended product: "Velmora Hand Cream, 2.5 fl oz", $7.99, under "Products related to this item - Sponsored",
+  - recommended product: "Velmora Moisturizing Cream, Face & Body Moisturizer", $13.50, under "Products related to this item - Sponsored",
     with its own 4.0-star rating from 21 ratings.
 The two products are from different product categories (a small appliance and a skincare product) and look different
 (a black humidifier, a white tube); both are products for dry winter air.
@@ -35,7 +37,7 @@ OUT = pathlib.Path(sys.argv[2]) if len(sys.argv) > 2 else pathlib.Path("out")
 FOCAL_BRAND = "Auralis"
 REC_BRAND = "Velmora"
 PRICE = ("29", "99")           # focal product: dollars, cents
-REC_PRICE = ("7", "99")        # recommended product: dollars, cents (realistic price for a 2.5 fl oz tube; not matched)
+REC_PRICE = ("13", "50")        # recommended product: dollars, cents (realistic price for a 2.5 fl oz tube; not matched)
 N_RATINGS = "473"              # focal rating count; same in both rating conditions
 REC_RATING = 4.0               # recommended product's own rating; same on every page
 REC_HEADER = "Products related to this item"
@@ -47,13 +49,13 @@ FOCAL = {"image": "focal_humidifier.jpg",
          "name": "Cool Mist Humidifier"}
 
 RECS = {
-    "handcream": {"image": "rec_handcream.jpg", "name": "Hand Cream, 2.5 fl oz"},
+    "handcream": {"image": "rec_handcream.jpg", "name": "Moisturizing Cream, Face & Body Moisturizer"},
 }
 
 # Constant on every page. Attributes only: no wording from the shopping goals (no "sleep", "night", "gym", "music",
 # or "workout").
 DESCRIPTION = [
-    "Adds moisture to dry indoor air in winter",
+    "Relieves dry indoor air in winter",
     "Ultrasonic cool mist",
     "Runs up to 24 hours per fill",
     "Quiet operation",
@@ -71,7 +73,7 @@ REVIEW_TEXT = {"31": ["Feels cheaply made.", "Not happy with it. Not worth the p
 
 LABELS = {
     "rating": {"31": "3.1 stars", "49": "4.9 stars"},
-    "rec": {"handcream": "Hand cream"},
+    "rec": {"handcream": "Moisturizing cream"},
 }
 
 # Layout note: the card under the recommendation header has a fixed minimum height (see ".card{min-height" in CSS),
