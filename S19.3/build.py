@@ -65,12 +65,12 @@ DESCRIPTION = [
 REVIEWERS = [("Robert C.", "November 9, 2026"), ("Lisa T.", "November 5, 2026"), ("Mark D.", "November 2, 2026")]
 REVIEW_STARS = {"31": [3, 3, 3], "49": [5, 5, 5]}
 # Written review text: concrete statements that read naturally for either product on the page (a humidifier or a hand
-# cream): whether it helps, how it compares with others they have tried, whether they keep
-# using it, and whether it works as described. Nothing specific to one product (no "lasts", "residue", "well made")
-# and no wording from the goal (no "dry", "winter", "home"). Parallel in structure across the two ratings.
+# cream): whether it helps, whether they are happy with it and keep using it, and whether it works as described. Nothing specific to one product (no "lasts", "residue", "well made")
+# no comparison with other products (a line like "others I have tried were better" could send shoppers toward the
+# recommended product), and no wording from the goal (no "dry", "winter", "home"). Parallel in structure across the two ratings.
 # Set every entry to "" for stars-only reviews.
-REVIEW_TEXT = {"31": ["Does not help much.", "Others I have tried were better. I stopped using it.", "Does not work as described. Would not buy again."],
-               "49": ["Really helps.", "Better than others I have tried. I use it every day.", "Works as described. Would buy again."]}
+REVIEW_TEXT = {"31": ["Does not help much.", "Not happy with it. I stopped using it.", "Does not work as described. Would not buy again."],
+               "49": ["Really helps.", "Happy with it. I use it every day.", "Works as described. Would buy again."]}
 
 LABELS = {
     "rating": {"31": "3.1 stars", "49": "4.9 stars"},
