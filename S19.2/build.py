@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 """Builds the S19.2 stimulus pages (fruit yogurt and granola bar).
 S19.2 uses the S19.1 page layout (recommendation card under the product description):
-  - focal product: "Fresh Hills Fruit Yogurt, Peach, 6 oz (Pack of 12)", $11.90, shown with its star rating (4.9 or 3.1 stars,
+  - focal product: "Fresh Hills Fruit Yogurt, Peach (Pack of 12)", $14.90, shown with its star rating (4.9 or 3.1 stars,
     473 ratings) and three individual reviews that show stars, a short written text, the reviewer's name, and the date;
-  - recommended product: "Grain Valley Granola Bars, Plain, 1.76 oz (Pack of 12)", $9.90, under "Products related to this item -
+  - recommended product: "Grain Valley Granola Bars, Plain (Pack of 12)", $14.90, under "Products related to this item -
     Sponsored", with its own 4.0-star rating from 451 ratings.
 The two products are from different product categories (a dairy product and a cereal bar) and look different
 (a white and peach cup, a cream and green wrapper); both are healthy snacks (the pair is from Ratneshwar et al. 2001).
@@ -32,8 +32,8 @@ OUT = pathlib.Path(sys.argv[2]) if len(sys.argv) > 2 else pathlib.Path("out")
 # ----------------------------------------------------------------------------
 FOCAL_BRAND = "Fresh Hills"
 REC_BRAND = "Grain Valley"
-PRICE = ("11", "90")           # focal product: dollars, cents (pack of 12 cups)
-REC_PRICE = ("9", "90")        # recommended product: dollars, cents (pack of 12 bars)
+PRICE = ("14", "90")           # focal product: dollars, cents (pack of 12 cups)
+REC_PRICE = ("14", "90")       # recommended product: dollars, cents (pack of 12 bars; matched to the focal price)
 N_RATINGS = "473"              # focal rating count; same in both rating conditions
 REC_RATING = 4.0               # recommended product's own rating; same on every page
 REC_HEADER = "Products related to this item"
@@ -42,10 +42,10 @@ REC_N_RATINGS = "451"
 RATINGS = {"31": 3.1, "49": 4.9}
 
 FOCAL = {"image": "focal_yogurt.jpg",
-         "name": "Fruit Yogurt, Peach, 6 oz (Pack of 12)"}
+         "name": "Fruit Yogurt, Peach (Pack of 12)"}
 
 RECS = {
-    "granolabar": {"image": "rec_granolabar.jpg", "name": "Granola Bars, Plain, 1.76 oz (Pack of 12)"},
+    "granolabar": {"image": "rec_granolabar.jpg", "name": "Granola Bars, Plain (Pack of 12)"},
 }
 
 # Constant on every page. Attributes only: no wording from the shopping goal (no "healthy" or "snack").
@@ -164,7 +164,7 @@ h2{margin:21px 0 21px;font-size:24px;line-height:32px;font-weight:700}
 /* (S17.x note, not used here) The curtains photo had white space above and below the product, so the gaps
    header-to-photo and photo-to-name match the spacing on the rest of the page. */
 /* The bar's photo is wide and low, so it gets extra white space above and below it. */
-.card .photo{width:175px;margin:48px auto 44px}
+.card .photo{width:270px;margin:48px auto 44px}
 .card{min-height:0}
 .card .name{margin-top:10px}
 .card .recrating{display:flex;align-items:center;justify-content:center;gap:5px;margin-top:5px}
@@ -186,7 +186,7 @@ h2{margin:21px 0 21px;font-size:24px;line-height:32px;font-weight:700}
   h2{font-size:20px;line-height:28px;margin:18px 0 18px}
   ul{margin-left:24px}
   .card{width:230px;margin:0 auto}
-  .card .photo{width:175px}
+  .card .photo{width:220px}
 }
 """
 
