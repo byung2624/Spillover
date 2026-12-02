@@ -4,7 +4,7 @@ S19.1 uses the S18.3 page layout (recommendation card under the product descript
   - focal product: "Auralis Humidifier", $29.99, shown with its star rating (4.9 or 3.1 stars, 473 ratings)
     and three individual reviews that show stars, a short written text (the generic S10.6 set), the reviewer's
     name, and the date;
-  - recommended product: "Velmora Hand Cream, 2.5 fl oz", $7.99, under "Products related to this item - Sponsored",
+  - recommended product: "Velmora Hand Cream", $7.99, under "Products related to this item - Sponsored",
     with its own 4.0-star rating from 451 ratings.
 The two products are from different product categories (a small appliance and a skincare product) and look different
 (a black humidifier, a white tube); both are products for dry winter air.
@@ -48,7 +48,7 @@ FOCAL = {"image": "focal_humidifier.jpg",
          "name": "Humidifier"}
 
 RECS = {
-    "handcream": {"image": "rec_handcream.jpg", "name": "Hand Cream, 2.5 fl oz"},
+    "handcream": {"image": "rec_handcream.jpg", "name": "Hand Cream"},
 }
 
 # Constant on every page. Attributes only: no wording from the shopping goals (no "sleep", "night", "gym", "music",
