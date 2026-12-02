@@ -6,7 +6,7 @@ S19.9 uses the S18.3 page layout (recommendation card under the product descript
     and three individual reviews that show stars, a short written text (the generic S10.6 set), the reviewer's
     name, and the date;
   - recommended product: "Velmora Daily Lotion", $7.99, under "Products related to this item - Sponsored",
-    with its own 4.0-star rating from 451 ratings.
+    with its own 4.0-star rating from 21 ratings.
 The two products are from different product categories (a small appliance and a skincare product) and look different
 (a black humidifier, a white tube); both are products for dry winter air.
 
@@ -39,7 +39,7 @@ REC_PRICE = ("7", "99")        # recommended product: dollars, cents (realistic 
 N_RATINGS = "473"              # focal rating count; same in both rating conditions
 REC_RATING = 4.0               # recommended product's own rating; same on every page
 REC_HEADER = "Products related to this item"
-REC_N_RATINGS = "451"
+REC_N_RATINGS = "21"
 
 RATINGS = {"31": 3.1, "49": 4.9}
 
