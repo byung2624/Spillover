@@ -3,7 +3,7 @@
 helmet in orange, "JUVARO Bike Helmet, Fluorescent Finish" (S20.8: "JUVARO Everyday Backpack, Fluorescent Finish", a
 golden orange backpack). The focal and recommended products are now the same kind of product, in different colors
 (focal: fluorescent yellow; recommended: orange). Photo: Byung's yellow road-helmet photo, recolored to orange (hue
-about 34 degrees) with the maker's lettering removed from the side (original kept as rec_helmet_yellow_original.png).
+about 42 degrees, matched to the S20.8 backpack) with the maker's lettering removed from the side (original kept as rec_helmet_yellow_original.png).
 Everything else is as in S20.8: focal "Telvane Bike Helmet, Fluorescent Finish" (original photo), header "New arrivals
 - Sponsored", both $49.99, recommended product 4.0 stars (451). "About this item" still reads "Fluorescent yellow finish
 stays bright on the road, day or night".
