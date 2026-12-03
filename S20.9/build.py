@@ -2,9 +2,8 @@
 """Builds the S20.9 stimulus pages: the S20.8 pages with one change. The recommended product is a second bike
 helmet in orange, "JUVARO Bike Helmet, Fluorescent Finish" (S20.8: "JUVARO Everyday Backpack, Fluorescent Finish", a
 golden orange backpack). The focal and recommended products are now the same kind of product, in different colors
-(focal: fluorescent yellow; recommended: orange). Photo: Byung's yellow road-helmet photo (kept as rec_helmet_yellow_original.png), recolored
-to the light orange of his orange helmet photo (hue about 29 degrees; rec_helmet_orange_original.png, lightened), with
-the maker's lettering removed from the side.
+(focal: fluorescent yellow; recommended: orange). Photo: Byung's orange road-helmet photo (kept as rec_helmet_orange_original.png), made a
+lighter orange (hue moved from about 22 to about 29 degrees, slightly brighter); nothing else in the photo is changed.
 Everything else is as in S20.8: focal "Telvane Bike Helmet, Fluorescent Finish" (original photo), header "New arrivals
 - Sponsored", both $49.99, recommended product 4.0 stars (451). "About this item" still reads "Fluorescent yellow finish
 stays bright on the road, day or night".
